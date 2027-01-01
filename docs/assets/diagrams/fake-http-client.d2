@@ -1,0 +1,38 @@
+# Claim: Beam serializes the DoFn, so only an id travels, and the fake client finds the scenario of the test with it.
+# Code: src/test/scala/mediation/support/FakeHttpClient.scala::FakeHttpScenario, FakeHttpClientFactory, FakeHttpClient
+...@_style
+grid-columns: 2
+horizontal-gap: 230
+vertical-gap: 90
+
+scenario: "FakeHttpScenario\nreplies, and requests it got" {
+  class: [test; small-icon]
+  width: 330
+  icon: ../icons/file.svg
+}
+client: "FakeHttpClient\nopens no socket" {
+  class: [test; small-icon]
+  width: 330
+  icon: ../icons/plug.svg
+}
+factory: "FakeHttpClientFactory\nonly the id" {
+  class: [test; small-icon]
+  width: 330
+  icon: ../icons/key.svg
+}
+dofn: "State & Timer DoFn\na copy made by Beam" {
+  class: [beam; small-icon]
+  width: 330
+  icon: ../icons/clock.svg
+}
+scenario -> factory: "http.factory" {class: flow}
+factory -> dofn: "serialized" {class: flow}
+dofn -> client: "createResource()" {class: flow}
+client <-> scenario: "found by its id" {class: flow}
+
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "stand-in for tests" {class: [test; key]}
+  b: "Beam and Scio" {class: [beam; key]}
+}

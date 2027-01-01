@@ -1,0 +1,77 @@
+# Claim: the State answers for the stream, the side input for the historical, which must have each key once.
+# Code: src/test/scala/mediation/MediationServiceSpec.scala; mediation/MediationService.scala::getNonDuplicatedNotificationPubSubAndGcs
+...@_style
+grid-columns: 1
+grid-gap: 16
+
+stream: "The same notification, three times" {
+  class: [test; group]
+  grid-rows: 1
+  grid-gap: 40
+  a: "TestStream\nquique x 3" {
+    class: [test; small-icon]
+    width: 270
+    icon: ../icons/test.svg
+  }
+  b: "State & Timer" {
+    class: [beam; small-icon]
+    width: 270
+    icon: ../icons/clock.svg
+  }
+  c: "1 OK\n2 SENT_OR_DUPLICATED" {
+    class: [data; small-icon]
+    width: 270
+    icon: ../icons/json.svg
+  }
+  a -> b -> c: {class: flow}
+}
+known: "The historical already has it" {
+  class: [test; group]
+  grid-rows: 1
+  grid-gap: 40
+  a: "TestStream\nquique" {
+    class: [test; small-icon]
+    width: 270
+    icon: ../icons/test.svg
+  }
+  b: "side input\nquique" {
+    class: [beam; small-icon]
+    width: 270
+    icon: ../icons/copy.svg
+  }
+  c: "nothing to send" {
+    class: [data; small-icon]
+    width: 270
+    icon: ../icons/json.svg
+  }
+  a -> b -> c: {class: flow}
+}
+twice: "The historical has it twice, without distinctByKey" {
+  class: [test; group]
+  grid-rows: 1
+  grid-gap: 40
+  a: "TestStream\nquique" {
+    class: [test; small-icon]
+    width: 270
+    icon: ../icons/test.svg
+  }
+  b: "side input\nquique x 2" {
+    class: [beam; small-icon]
+    width: 270
+    icon: ../icons/copy.svg
+  }
+  c: "the run fails" {
+    class: [data; small-icon]
+    width: 270
+    icon: ../icons/json.svg
+  }
+  a -> b -> c: {class: flow}
+}
+
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "stand-in for tests" {class: [test; key]}
+  b: "Beam and Scio" {class: [beam; key]}
+  c: "data" {class: [data; key]}
+}

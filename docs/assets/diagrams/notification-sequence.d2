@@ -1,0 +1,38 @@
+# Claim: @ProcessElement never waits for a response; the response comes out with a later element
+# or at @FinishBundle; the Timer clears the key when the TTL is over.
+# Code: mediation/http/state/StateBaseAsyncDoFn.java::processElement, flush, finishBundle, onTtl;
+#       mediation/http/state/StateScalaAsyncDoFn.scala::waitForFutures
+...@_style
+layout: sequence
+
+runner: "Dataflow" {class: gcp; icon: ../icons/dataflow.svg}
+dofn: "Async DoFn" {class: code; icon: ../icons/settings.svg}
+state: "State & Timer" {class: beam; icon: ../icons/clock.svg}
+client: "HTTP client" {class: http; icon: ../icons/plug.svg}
+endpoint: "Endpoint" {class: http; icon: ../icons/server.svg}
+
+first: "A new key" {
+  shape: edge-group
+  runner -> dofn: "@ProcessElement tx-1" {class: flow}
+  dofn -> state: "Not there: add it, set the TTL" {class: flow}
+  dofn -> client: "sendPushWithFutureResponse" {class: flow}
+  client -> endpoint: "POST" {class: flow}
+}
+again: "The same key, inside the TTL" {
+  shape: edge-group
+  runner -> dofn: "@ProcessElement tx-1" {class: flow}
+  dofn -> state: "Already there" {class: flow}
+  dofn -> runner: "DUPLICATE, no request" {class: flow}
+}
+answer: "The response" {
+  shape: edge-group
+  endpoint -> client: "201" {class: flow}
+  client -> dofn: "The Future completes" {class: flow}
+  runner -> dofn: "Next element, or @FinishBundle" {class: flow}
+  dofn -> runner: "SENT, or KO" {class: flow}
+}
+later: "The TTL is over" {
+  shape: edge-group
+  state -> dofn: "@OnTimer ttl" {class: wait}
+  dofn -> state: "Clear: the key is new again" {class: flow}
+}

@@ -1,0 +1,28 @@
+# Claim: three requests of a bundle are in flight together, and @FinishBundle waits for the last one.
+# Code: src/test/scala/mediation/AsyncBehaviourSpec.scala, "@ProcessElement" and "@FinishBundle";
+#       src/test/scala/mediation/support/StateAsyncDoFnHarness.scala
+...@_style
+layout: sequence
+
+spec: "Spec and harness" {class: test; icon: ../icons/test.svg}
+dofn: "Async DoFn" {class: code; icon: ../icons/settings.svg}
+client: "ManualHttpClient" {class: test; icon: ../icons/plug.svg}
+
+leave: "@ProcessElement does not wait" {
+  shape: edge-group
+  spec -> dofn: "@ProcessElement tx-1" {class: flow}
+  dofn -> client: "request" {class: flow}
+  spec -> dofn: "@ProcessElement tx-2" {class: flow}
+  dofn -> client: "request" {class: flow}
+  spec -> dofn: "@ProcessElement tx-3" {class: flow}
+  dofn -> client: "request: 3 in flight" {class: flow}
+}
+wait: "@FinishBundle does" {
+  shape: edge-group
+  spec -> dofn: "@FinishBundle" {class: flow}
+  spec -> client: "respond tx-3, tx-1" {class: flow}
+  client -> dofn: "2 Futures complete, 1 is missing" {class: flow}
+  spec -> client: "respond tx-2" {class: flow}
+  client -> dofn: "The last Future completes" {class: flow}
+  dofn -> spec: "3 x SENT, the bundle ends" {class: flow}
+}

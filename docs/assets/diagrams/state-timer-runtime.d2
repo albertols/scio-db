@@ -1,0 +1,91 @@
+# Claim: two memories: Dataflow keeps the State and its Timer per key and window, the DoFn keeps
+# the Futures and their results for one bundle. The HTTP client is shared by the whole worker.
+# Code: mediation/http/state/StateBaseAsyncDoFn.java (buffer, ttl, futures, results);
+#       mediation/http/StateAsyncParDoWithHttpHandler.scala::createResource, getResourceType
+...@_style
+direction: down
+
+input: "Notification\nkeyed by idempotent_key" {
+  class: [data; small-icon]
+  width: 290
+  icon: ../icons/inbox.svg
+}
+worker: "Dataflow worker" {
+  class: [gcp; group]
+  icon: ../icons/dataflow.svg
+  icon.near: top-left
+  label.near: top-center
+  grid-columns: 2
+  horizontal-gap: 90
+  vertical-gap: 60
+  process: "@ProcessElement\nnew key: add it, send it\nknown key: DUPLICATE" {
+    class: [code; small-icon]
+    width: 370
+    height: 90
+    icon: ../icons/play.svg
+  }
+  kept: "Per key and window: durable" {
+    class: [beam; group]
+    grid-columns: 1
+    grid-gap: 44
+    state: "State: buffer\nthe notification sent" {
+      class: [beam; small-icon]
+      width: 290
+      icon: ../icons/database.svg
+    }
+    timer: "Timer: ttl\nprocessing time" {
+      class: [beam; small-icon]
+      width: 290
+      icon: ../icons/clock.svg
+    }
+    timer -> state: "clears" {class: wait}
+  }
+  client: "HTTP client\none per worker,\nshared by every key" {
+    class: [http; small-icon]
+    width: 370
+    height: 90
+    icon: ../icons/plug.svg
+  }
+  memory: "Per bundle: in memory" {
+    class: [code; group]
+    grid-columns: 1
+    grid-gap: 44
+    futures: "futures\nrequests in flight" {
+      class: [code; small-icon]
+      width: 290
+      icon: ../icons/send.svg
+    }
+    results: "results\nresponses to emit" {
+      class: [code; small-icon]
+      width: 290
+      icon: ../icons/json.svg
+    }
+    futures -> results: "completes" {class: flow}
+  }
+  process <-> kept: "read, add, set the TTL" {class: flow}
+  process -> client: "request" {class: flow}
+  client -> memory: "Future" {class: flow}
+}
+endpoint: "HTTP endpoint" {
+  class: [http; small-icon]
+  width: 290
+  icon: ../icons/server.svg
+}
+out: "SENT or KO" {
+  class: [data; small-icon]
+  width: 290
+  icon: ../icons/json.svg
+}
+input -> worker.process: "one at a time per key" {class: flow}
+worker.client <-> endpoint: "POST" {class: flow}
+worker.memory -> out: "flush" {class: flow}
+
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "Dataflow" {class: [gcp; key]}
+  b: "Beam State and Timer" {class: [beam; key]}
+  c: "this repository" {class: [code; key]}
+  d: "HTTP" {class: [http; key]}
+  e: "dashed: when the TTL is over" {class: [data; key]; style.stroke: "#eb6834"; style.stroke-dash: 5; style.font-color: "#9c3d18"}
+}

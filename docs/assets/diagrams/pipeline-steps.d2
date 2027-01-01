@@ -1,0 +1,63 @@
+# Claim: a notification is keyed, checked and deduplicated twice (against the historical, then by
+# the State) before its HTTP request leaves. The step numbers are the ones of the code comments.
+# Code: mediation/MediationService.scala::main, mediate, getNonDuplicatedNotificationPubSubAndGcs,
+#       okAndKoBers, onlyValidBers, sinkKoBers, bersAfterHttpResponse
+...@_style
+direction: down
+
+pubsub: "2.1 Pub/Sub\nnew notifications" {
+  class: [gcp; with-icon]
+  icon: ../icons/pubsub.svg
+}
+key: "2. Key and window\nidempotent_key, GlobalWindow" {
+  class: [beam; with-icon]
+  width: 350
+  icon: ../icons/key.svg
+}
+split: "2.3 Keep the valid ones\nthree ids must be there" {
+  class: [beam; with-icon]
+  icon: ../icons/filter.svg
+}
+toxic: "Cloud Storage: toxic/\none Avro file per 30 s" {
+  class: [gcp; with-icon]
+  icon: ../icons/cloud_storage.svg
+}
+history: "1. Cloud Storage\nhistorical notifications" {
+  class: [gcp; with-icon]
+  icon: ../icons/cloud_storage.svg
+}
+known: "2.2 Drop what the\nhistorical already holds" {
+  class: [beam; with-icon]
+  icon: ../icons/copy.svg
+}
+dofn: "3. State & Timer DoFn\n4. sends what is new" {
+  class: [beam; with-icon]
+  icon: ../icons/clock.svg
+}
+endpoint: "HTTP endpoint\nnotification hub" {
+  class: [http; with-icon]
+  icon: ../icons/server.svg
+}
+out: "5. Response and notification\n6. for analytics: not wired" {
+  class: [data; with-icon]
+  icon: ../icons/json.svg
+}
+
+pubsub -> key: "Avro" {class: flow}
+key -> split: {class: flow}
+split -> toxic: "invalid" {class: flow}
+split -> known: "valid" {class: flow}
+history -> known: "side input" {class: wait}
+known -> dofn: "distinctByKey" {class: flow}
+dofn <-> endpoint: "4.2 POST, 4.3 response" {class: flow}
+dofn -> out: {class: flow}
+
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "Google Cloud" {class: [gcp; key]}
+  b: "Beam and Scio" {class: [beam; key]}
+  c: "HTTP" {class: [http; key]}
+  d: "data" {class: [data; key]}
+  e: "dashed: only with --initial-load" {class: [data; key]; style.stroke: "#eb6834"; style.stroke-dash: 5; style.font-color: "#9c3d18"}
+}

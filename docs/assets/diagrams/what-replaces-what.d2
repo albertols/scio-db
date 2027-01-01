@@ -1,0 +1,119 @@
+# Claim: the pipeline is the same in the four rows, only its two ends change.
+# Code: mediation/MediationService.scala::main, mediate; mediation/testing/MediationServiceLocal.scala;
+#       src/test/scala/mediation/support/FakeHttpClient.scala; MediationServiceJobSpec.scala
+...@_style
+grid-columns: 1
+grid-gap: 16
+
+prod: "Dataflow" {
+  class: [gcp; group]
+  grid-rows: 1
+  grid-gap: 44
+  source: "Pub/Sub" {
+    class: [gcp; small-icon]
+    width: 205
+    icon: ../icons/pubsub.svg
+  }
+  pipe: "MediationService" {
+    class: [beam; small-icon]
+    width: 205
+    icon: ../icons/clock.svg
+  }
+  client: "AkkaHttpClient" {
+    class: [http; small-icon]
+    width: 205
+    icon: ../icons/plug.svg
+  }
+  endpoint: "Notification hub" {
+    class: [http; small-icon]
+    width: 205
+    icon: ../icons/server.svg
+  }
+  source -> pipe -> client -> endpoint: {class: flow}
+}
+specs: "Most specs: no HTTP, and the test moves the clock" {
+  class: [test; group]
+  grid-rows: 1
+  grid-gap: 44
+  source: "TestStream" {
+    class: [test; small-icon]
+    width: 205
+    icon: ../icons/test.svg
+  }
+  pipe: "MediationService" {
+    class: [beam; small-icon]
+    width: 205
+    icon: ../icons/clock.svg
+  }
+  client: "FakeHttpClient" {
+    class: [test; small-icon]
+    width: 205
+    icon: ../icons/plug.svg
+  }
+  endpoint: "Scripted replies" {
+    class: [test; small-icon]
+    width: 205
+    icon: ../icons/file.svg
+  }
+  source -> pipe -> client -> endpoint: {class: flow}
+}
+job: "MediationServiceJobSpec: main, from end to end" {
+  class: [test; group]
+  grid-rows: 1
+  grid-gap: 44
+  source: "TestStream" {
+    class: [test; small-icon]
+    width: 205
+    icon: ../icons/test.svg
+  }
+  pipe: "MediationService" {
+    class: [beam; small-icon]
+    width: 205
+    icon: ../icons/clock.svg
+  }
+  client: "AkkaHttpClient" {
+    class: [http; small-icon]
+    width: 205
+    icon: ../icons/plug.svg
+  }
+  endpoint: "Mock server" {
+    class: [test; small-icon]
+    width: 205
+    icon: ../icons/server.svg
+  }
+  source -> pipe -> client -> endpoint: {class: flow}
+}
+local: "MediationServiceLocal: live, on your laptop" {
+  class: [test; group]
+  grid-rows: 1
+  grid-gap: 44
+  source: "Generator" {
+    class: [test; small-icon]
+    width: 205
+    icon: ../icons/laptop.svg
+  }
+  pipe: "MediationService" {
+    class: [beam; small-icon]
+    width: 205
+    icon: ../icons/clock.svg
+  }
+  client: "AkkaHttpClient" {
+    class: [http; small-icon]
+    width: 205
+    icon: ../icons/plug.svg
+  }
+  endpoint: "Mock server" {
+    class: [test; small-icon]
+    width: 205
+    icon: ../icons/server.svg
+  }
+  source -> pipe -> client -> endpoint: {class: flow}
+}
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "Google Cloud" {class: [gcp; key]}
+  b: "Beam State and Timer" {class: [beam; key]}
+  c: "HTTP" {class: [http; key]}
+  d: "stand-in, only for tests and local runs" {class: [test; key]}
+}

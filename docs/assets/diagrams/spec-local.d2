@@ -1,0 +1,35 @@
+# Claim: six real seconds of the local run send 2 requests for 2 keys.
+# Code: src/test/scala/mediation/MediationServiceLocalSpec.scala; mediation/testing/MediationServiceLocal.scala::run
+...@_style
+grid-rows: 1
+horizontal-gap: 36
+
+a: "Generator\n2 keys, 4 per second" {
+  class: [test; small-icon]
+  width: 250
+  icon: ../icons/laptop.svg
+}
+b: "mediate\n6 real seconds" {
+  class: [beam; small-icon]
+  width: 230
+  icon: ../icons/clock.svg
+}
+c: "AkkaHttpClient\nreal HTTP" {
+  class: [http; small-icon]
+  width: 210
+  icon: ../icons/plug.svg
+}
+d: "Mock server\n2 requests" {
+  class: [test; small-icon]
+  width: 210
+  icon: ../icons/server.svg
+}
+a -> b -> c -> d: {class: flow}
+
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "stand-in for tests" {class: [test; key]}
+  b: "Beam and Scio" {class: [beam; key]}
+  c: "HTTP" {class: [http; key]}
+}

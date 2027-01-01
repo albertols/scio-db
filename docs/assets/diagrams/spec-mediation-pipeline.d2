@@ -1,0 +1,48 @@
+# Claim: mediate runs whole between a TestStream and a fake client, and each of its three outputs is checked.
+# Code: src/test/scala/mediation/MediationPipelineSpec.scala; mediation/MediationService.scala::mediate, sinkKoBers
+...@_style
+direction: right
+
+fresh: "TestStream\nnew notifications" {
+  class: [test; small-icon]
+  width: 270
+  icon: ../icons/test.svg
+}
+old: "sc.parallelize\nhistorical notifications" {
+  class: [test; small-icon]
+  width: 270
+  icon: ../icons/test.svg
+}
+pipe: "mediate\nthe whole pipeline" {
+  class: [beam; small-icon]
+  width: 240
+  icon: ../icons/clock.svg
+}
+http: "FakeHttpClient\none request per key and TTL" {
+  class: [test; small-icon]
+  width: 330
+  icon: ../icons/plug.svg
+}
+out: "analytics\nSENT, DUPLICATE or KO" {
+  class: [data; small-icon]
+  width: 330
+  icon: ../icons/json.svg
+}
+toxic: "temp directory\na toxic file per window" {
+  class: [test; small-icon]
+  width: 330
+  icon: ../icons/file.svg
+}
+fresh -> pipe: {class: flow}
+old -> pipe: "side input" {class: flow}
+pipe -> http: "new keys" {class: flow}
+pipe -> out: {class: flow}
+pipe -> toxic: "invalid" {class: flow}
+
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "stand-in for tests" {class: [test; key]}
+  b: "Beam and Scio" {class: [beam; key]}
+  c: "data" {class: [data; key]}
+}

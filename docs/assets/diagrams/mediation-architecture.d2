@@ -1,0 +1,75 @@
+# Claim: one Dataflow job reads notifications from Pub/Sub, holds back the duplicates with
+# Beam State and Timers, and sends the rest to an HTTP endpoint. There is no external cache.
+# Code: mediation/MediationService.scala::main, mediate, sinkKoBers;
+#       mediation/http/StateAsyncParDoWithHttpHandler.scala
+...@_style
+direction: down
+
+pubsub: "Pub/Sub\nnew notifications" {
+  class: [gcp; with-icon]
+  width: 270
+  icon: ../icons/pubsub.svg
+}
+history: "Cloud Storage\nhistorical notifications" {
+  class: [gcp; with-icon]
+  width: 270
+  icon: ../icons/cloud_storage.svg
+}
+job: "Dataflow job: MediationService" {
+  class: [gcp; with-icon; group]
+  icon: ../icons/dataflow.svg
+  icon.near: top-left
+  label.near: top-center
+  direction: right
+  key: "Validate and key\nidempotent_key,\nGlobalWindow" {
+    class: [beam; small-icon]
+    width: 250
+    height: 90
+    icon: ../icons/key.svg
+  }
+  dofn: "State & Timer DoFn\nkey in the State?\nhold it back" {
+    class: [beam; small-icon]
+    width: 270
+    height: 90
+    icon: ../icons/clock.svg
+  }
+  client: "HTTP client\nAkka, ZIO\nor your own" {
+    class: [http; small-icon]
+    width: 220
+    height: 90
+    icon: ../icons/plug.svg
+  }
+  key -> dofn: {class: flow}
+  dofn -> client: "new key" {class: flow}
+}
+endpoint: "HTTP endpoint\nnotification hub" {
+  class: [http; with-icon]
+  width: 250
+  icon: ../icons/server.svg
+}
+toxic: "Cloud Storage\ninvalid notifications" {
+  class: [gcp; with-icon]
+  width: 270
+  icon: ../icons/cloud_storage.svg
+}
+out: "Response and notification\nsent, duplicate or KO" {
+  class: [data; with-icon]
+  width: 290
+  icon: ../icons/json.svg
+}
+
+pubsub -> job.key: "Avro" {class: flow}
+history -> job.key: "side input" {class: wait}
+job.key -> toxic: "invalid" {class: flow}
+job.client -> endpoint: "POST, async" {class: flow}
+job.dofn -> out: {class: flow}
+
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "Google Cloud" {class: [gcp; key]}
+  b: "Beam and Scio" {class: [beam; key]}
+  c: "HTTP" {class: [http; key]}
+  d: "data" {class: [data; key]}
+  e: "dashed: only with --initial-load" {class: [data; key]; style.stroke: "#eb6834"; style.stroke-dash: 5; style.font-color: "#9c3d18"}
+}

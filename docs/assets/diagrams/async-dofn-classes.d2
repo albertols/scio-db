@@ -1,0 +1,68 @@
+# Claim: each class adds one thing: Scio shares the client, the Java base owns the Beam lifecycle,
+# the Scala layer waits for Futures, the handler decides what a duplicate is. The client is yours.
+# Code: mediation/http/state/StateBaseAsyncDoFn.java, StateScalaAsyncDoFn.scala;
+#       mediation/http/StateAsyncParDoWithHttpHandler.scala; mediation/http/clients/HttpClientFactory.scala
+...@_style
+direction: right
+
+dofn: "The DoFn" {
+  class: [code; group]
+  grid-columns: 1
+  grid-gap: 48
+  handler: "StateAsyncParDoWithHttpHandler\nduplicate? TTL, retry, KO" {
+    class: [code; small-icon]
+    width: 370
+    icon: ../icons/key.svg
+  }
+  futures: "StateScalaAsyncDoFn\nwaits for every Scala Future" {
+    class: [code; small-icon]
+    width: 370
+    icon: ../icons/inbox.svg
+  }
+  base: "StateBaseAsyncDoFn.java\nState, Timer, bundles, flush" {
+    class: [code; small-icon]
+    width: 370
+    icon: ../icons/clock.svg
+  }
+  scio: "DoFnWithResource\na Beam DoFn from Scio,\none client per worker" {
+    class: [beam; small-icon]
+    width: 370
+    height: 90
+    icon: ../icons/beam-firefly-mascot.png
+  }
+  handler -> futures: "extends" {class: flow}
+  futures -> base: "extends" {class: flow}
+  base -> scio: "extends" {class: flow}
+}
+clients: "Bring your own HTTP client" {
+  class: [http; group]
+  grid-columns: 1
+  grid-gap: 48
+  factory: "HttpClientFactory\ntravels with the DoFn" {
+    class: [http; small-icon]
+    width: 300
+    icon: ../icons/settings.svg
+  }
+  api: "AbstractHttpClient\nreturns a Future" {
+    class: [http; small-icon]
+    width: 300
+    icon: ../icons/send.svg
+  }
+  akka: "AkkaHttpClient (default),\nZioHttpClient (unfinished)\nor yours" {
+    class: [http; small-icon]
+    width: 300
+    height: 90
+    icon: ../icons/plug.svg
+  }
+  factory -> api: "creates" {class: flow}
+  akka -> api: "implements" {class: flow}
+}
+dofn.handler -> clients.factory: "createResource()" {class: flow}
+
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "Beam and Scio" {class: [beam; key]}
+  b: "this repository" {class: [code; key]}
+  c: "HTTP client" {class: [http; key]}
+}

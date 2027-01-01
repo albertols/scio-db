@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="MediationServiceLocal" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.db.myproject.mediation.testing.MediationServiceLocal" />
+    <module name="scio-db" />
+    <option name="PROGRAM_PARAMETERS" value="--run-seconds=30 --rate=1 --unique-keys=3 --ttl-seconds=10 --window=global" />
+    <shortenClasspath name="ARGS_FILE" />
+    <option name="VM_PARAMETERS" value="-Dlogback.configurationFile=src/main/resources/local_logback.xml --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

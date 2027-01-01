@@ -1,0 +1,124 @@
+{
+  "about": "The icons a diagram may use: scripts/doc/render_diagrams.py fails on any other. A mark names the technology it belongs to, unaltered.",
+  "terms": {
+    "google": "Google Cloud's official icon library, published for diagrams and technical documentation. The set before the redesign of 2025: the only one with an icon for Pub/Sub and for Dataflow.",
+    "beam": "(c) The Apache Software Foundation, ASF trademark. Used unmodified, only to identify Apache Beam.",
+    "lucide": "ISC licence, (c) Lucide Icons and Contributors (https://lucide.dev/license). Neutral shapes, not marks: recolouring is allowed."
+  },
+  "icons": {
+    "beam-firefly-mascot.png": {
+      "shows": "Apache Beam",
+      "sha256": "26c04226654293038d3590a14acf28f70fd16915cbf008b9041f453978ee73ad",
+      "source": "https://beam.apache.org/community/mascot/",
+      "terms": "beam"
+    },
+    "clock.svg": {
+      "shows": "the State & Timer, or a time limit",
+      "sha256": "2855aa1c11edcb9fe75bfda08c4c554be73a9746bcf137d78cd0012a2f5cd7f6",
+      "source": "Lucide 1.48.0, clock.svg, recoloured",
+      "terms": "lucide"
+    },
+    "cloud_storage.svg": {
+      "shows": "Cloud Storage",
+      "sha256": "2528d1bf4dce824c66e5a1421e22e1153e0661b296a48d310886d5cd09921fef",
+      "source": "https://cloud.google.com/icons (google-cloud-legacy-icons.zip)",
+      "terms": "google"
+    },
+    "copy.svg": {
+      "shows": "a duplicate",
+      "sha256": "941300d1fcb2e4718405c2a77591a7db39d3c7bf32e25bb454db29159d9a78eb",
+      "source": "Lucide 1.48.0, copy.svg, recoloured",
+      "terms": "lucide"
+    },
+    "database.svg": {
+      "shows": "the State",
+      "sha256": "e62ddf076c7911b8b22292c78d43e3b7073ffbe5be8b8f64690c34711bd9d2ad",
+      "source": "Lucide 1.48.0, database.svg, recoloured",
+      "terms": "lucide"
+    },
+    "dataflow.svg": {
+      "shows": "Dataflow",
+      "sha256": "936ae0c8f4eaf5517f00948ab41607d6b6a222f2b9d32a4810825c73644d17fd",
+      "source": "https://cloud.google.com/icons (google-cloud-legacy-icons.zip)",
+      "terms": "google"
+    },
+    "file.svg": {
+      "shows": "a file or a script",
+      "sha256": "5f18a15c96859286c50e4b583895a95c4166939e921d0fd9ea0ccb7f87f4d522",
+      "source": "Lucide 1.48.0, file-text.svg, recoloured",
+      "terms": "lucide"
+    },
+    "filter.svg": {
+      "shows": "a filter",
+      "sha256": "e1bab42df8bcf5b8fa83990dd510c5462e34640f86caf68c739b0e3c782b8047",
+      "source": "Lucide 1.48.0, filter.svg, recoloured",
+      "terms": "lucide"
+    },
+    "inbox.svg": {
+      "shows": "what arrives, or waits",
+      "sha256": "6c84f5aa1cc89d8e9eb3ca4eea93b745ff5d3e92708449fbd34b1cb6adff824b",
+      "source": "Lucide 1.48.0, inbox.svg, recoloured",
+      "terms": "lucide"
+    },
+    "json.svg": {
+      "shows": "JSON, or a response",
+      "sha256": "3b63ec6dd0c42f78aabc121c3f23bfdd90a10c02e1947669e237a4be148934c3",
+      "source": "Lucide 1.48.0, braces.svg, recoloured",
+      "terms": "lucide"
+    },
+    "key.svg": {
+      "shows": "the idempotent_key",
+      "sha256": "3c13245808ad392d9bda1599f5a086fbcf8deafd0804e44fe2bb7871237c51a1",
+      "source": "Lucide 1.48.0, key-round.svg, recoloured",
+      "terms": "lucide"
+    },
+    "laptop.svg": {
+      "shows": "your laptop",
+      "sha256": "e04b02768a50d75a8bbee839a075ee6751668db219669988f7191ce0164df800",
+      "source": "Lucide 1.48.0, laptop.svg, recoloured",
+      "terms": "lucide"
+    },
+    "play.svg": {
+      "shows": "a method that the runner calls",
+      "sha256": "ee3007afd177895c64ca3dc60a58f44b6d6728985d8575ef80a1be6a12369414",
+      "source": "Lucide 1.48.0, play.svg, recoloured",
+      "terms": "lucide"
+    },
+    "plug.svg": {
+      "shows": "an HTTP client",
+      "sha256": "ac943ac7fee72d37bb4423423b99c7bb7b84a237a60f44ee14cd5bc2a5db3a54",
+      "source": "Lucide 1.48.0, plug.svg, recoloured",
+      "terms": "lucide"
+    },
+    "pubsub.svg": {
+      "shows": "Pub/Sub",
+      "sha256": "bd71cb16b24c5a368fc7913525e093f03e426d06e8917c1f255187e9f6c10217",
+      "source": "https://cloud.google.com/icons (google-cloud-legacy-icons.zip)",
+      "terms": "google"
+    },
+    "send.svg": {
+      "shows": "a request that leaves",
+      "sha256": "ae01b311feebc659c0dd07f8a501cc1427ae34231d48e2160deb221468fa0e1b",
+      "source": "Lucide 1.48.0, send.svg, recoloured",
+      "terms": "lucide"
+    },
+    "server.svg": {
+      "shows": "an HTTP endpoint",
+      "sha256": "7bd97ae1e14c475745f5ec8b89cba2a22af7c8da1b3ce284ebdd62dbf9768ee7",
+      "source": "Lucide 1.48.0, server.svg, recoloured",
+      "terms": "lucide"
+    },
+    "settings.svg": {
+      "shows": "configuration or code of this repository",
+      "sha256": "a5b3317779994ea72bd5f7e2e18a5913365a0c0e5c9daf61461eb423897d7310",
+      "source": "Lucide 1.48.0, settings-2.svg, recoloured",
+      "terms": "lucide"
+    },
+    "test.svg": {
+      "shows": "a test",
+      "sha256": "d00d083a830b27f04350e787532efb1cb19812015cf5ebe3749f3fcd6673ae62",
+      "source": "Lucide 1.48.0, flask-conical.svg, recoloured",
+      "terms": "lucide"
+    }
+  }
+}

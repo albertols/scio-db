@@ -1,0 +1,83 @@
+# Shared look of every D2 diagram: colour says whose technology a box is.
+# orange = Apache Beam and Scio, blue = Google Cloud, purple = HTTP (client and endpoint),
+# teal = a stand-in that only tests and local runs use, slate = this repository's Scala and Java,
+# white = plain data.
+vars: {
+  d2-config: {
+    layout-engine: tala
+    theme: 0
+    # D2's default accents are blue, which here means Google Cloud.
+    theme-overrides: {
+      B1: "#334155"
+      B2: "#475569"
+      B3: "#cbd5e1"
+      B4: "#e2e8f0"
+      B5: "#f1f5f9"
+      B6: "#f8fafc"
+    }
+    pad: 24
+    scale: 1
+  }
+}
+classes: {
+  beam: {
+    style: {fill: "#fdeee6"; stroke: "#eb6834"; font-color: "#1f2937"; stroke-width: 2; border-radius: 8}
+  }
+  gcp: {
+    style: {fill: "#e8f0fe"; stroke: "#4285f4"; font-color: "#1f2937"; stroke-width: 2; border-radius: 8}
+  }
+  http: {
+    style: {fill: "#f1eafb"; stroke: "#7a3fd1"; font-color: "#1f2937"; stroke-width: 2; border-radius: 8}
+  }
+  test: {
+    style: {fill: "#e3f5f2"; stroke: "#0d9488"; font-color: "#1f2937"; stroke-width: 2; border-radius: 8}
+  }
+  code: {
+    style: {fill: "#f1f5f9"; stroke: "#475569"; font-color: "#1f2937"; stroke-width: 2; border-radius: 8}
+  }
+  data: {
+    style: {fill: "#ffffff"; stroke: "#94a3b8"; font-color: "#1f2937"; stroke-width: 2; border-radius: 8}
+  }
+  # An icon with its name below it.
+  icon: {
+    shape: image
+    width: 64
+    height: 64
+    style: {font-color: "#1f2937"; font-size: 16}
+  }
+  flow: {
+    style: {stroke: "#475569"; stroke-width: 2; font-color: "#334155"; font-size: 15; italic: false}
+  }
+  # A dashed arrow: optional, later, or on another clock.
+  wait: {
+    style: {stroke: "#eb6834"; stroke-width: 2; stroke-dash: 5; font-color: "#9c3d18"; font-size: 15; italic: false}
+  }
+  # A titled group around boxes. Add a technology class for its border.
+  group: {
+    style: {fill: "#fbfcfd"; font-size: 18; bold: true}
+  }
+  # A box with its technology's icon at the left of the text.
+  with-icon: {
+    width: 320
+    height: 84
+    icon.near: center-left
+    label.near: center-center
+  }
+  # The same, smaller: for a step in a row or a panel. Set its width.
+  small-icon: {
+    height: 64
+    icon.near: center-left
+    label.near: center-center
+  }
+  # One row of keys under the figure: `legend: "" {class: legend; near: bottom-center}`.
+  legend: {
+    grid-rows: 1
+    grid-gap: 14
+    style: {fill: transparent; stroke: transparent}
+  }
+  # One key: add the class of the boxes it explains, or the colour and the dash of the arrows.
+  key: {
+    height: 34
+    style: {font-size: 14; bold: false}
+  }
+}

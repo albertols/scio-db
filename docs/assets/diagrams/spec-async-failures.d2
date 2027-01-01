@@ -1,0 +1,77 @@
+# Claim: only what the client throws is retried; a Future that fails is a KO at once.
+# Code: src/test/scala/mediation/AsyncBehaviourSpec.scala, "retry-notifications"
+...@_style
+grid-columns: 1
+grid-gap: 16
+
+works: "The client throws twice, then works" {
+  class: [test; group]
+  grid-rows: 1
+  grid-gap: 40
+  a: "SyncFailure x 2, Ok" {
+    class: [test; small-icon]
+    width: 270
+    icon: ../icons/plug.svg
+  }
+  b: "tries again\ninside @ProcessElement" {
+    class: [code; small-icon]
+    width: 270
+    icon: ../icons/settings.svg
+  }
+  c: "SENT\n3 attempts" {
+    class: [data; small-icon]
+    width: 270
+    icon: ../icons/json.svg
+  }
+  a -> b -> c: {class: flow}
+}
+never: "The client always throws, maxRetries is 2" {
+  class: [test; group]
+  grid-rows: 1
+  grid-gap: 40
+  a: "SyncFailure" {
+    class: [test; small-icon]
+    width: 270
+    icon: ../icons/plug.svg
+  }
+  b: "tries again,\nthen gives up" {
+    class: [code; small-icon]
+    width: 270
+    icon: ../icons/settings.svg
+  }
+  c: "KO\n3 attempts" {
+    class: [data; small-icon]
+    width: 270
+    icon: ../icons/json.svg
+  }
+  a -> b -> c: {class: flow}
+}
+future: "The request left, and its Future fails" {
+  class: [test; group]
+  grid-rows: 1
+  grid-gap: 40
+  a: "AsyncFailure" {
+    class: [test; small-icon]
+    width: 270
+    icon: ../icons/plug.svg
+  }
+  b: "does not try again" {
+    class: [code; small-icon]
+    width: 270
+    icon: ../icons/settings.svg
+  }
+  c: "KO\n1 attempt" {
+    class: [data; small-icon]
+    width: 270
+    icon: ../icons/json.svg
+  }
+  a -> b -> c: {class: flow}
+}
+
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "stand-in for tests" {class: [test; key]}
+  b: "this repository" {class: [code; key]}
+  c: "data" {class: [data; key]}
+}

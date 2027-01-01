@@ -1,0 +1,57 @@
+# Claim: the client completes its Future only with a 2xx and the expected JSON; anything else fails it.
+# Code: src/test/scala/mediation/AkkaHttpClientSpec.scala; mediation/http/clients/akka/AkkaHttpClient.scala
+...@_style
+direction: right
+
+server: "MockNotificationServer, on 127.0.0.1" {
+  class: [test; group]
+  grid-columns: 1
+  grid-gap: 20
+  ok: "201 and the JSON" {
+    class: [test; small-icon]
+    width: 330
+    icon: ../icons/json.svg
+  }
+  status: "500 or 503" {
+    class: [test; small-icon]
+    width: 330
+    icon: ../icons/server.svg
+  }
+  body: "200, but another JSON" {
+    class: [test; small-icon]
+    width: 330
+    icon: ../icons/file.svg
+  }
+  slow: "slower than\ncompletion-timeout" {
+    class: [test; small-icon]
+    width: 330
+    icon: ../icons/clock.svg
+  }
+  nobody: "closed: nobody listens" {
+    class: [test; small-icon]
+    width: 330
+    icon: ../icons/server.svg
+  }
+}
+good: "The Future completes\nresponse and notification" {
+  class: [data; small-icon]
+  width: 320
+  icon: ../icons/json.svg
+}
+bad: "The Future fails\nthe DoFn emits a KO" {
+  class: [data; small-icon]
+  width: 320
+  icon: ../icons/json.svg
+}
+server.ok -> good: "AkkaHttpClient" {class: flow}
+server.status -> bad: {class: flow}
+server.body -> bad: {class: flow}
+server.slow -> bad: {class: flow}
+server.nobody -> bad: {class: flow}
+
+legend: "" {
+  class: legend
+  near: bottom-center
+  a: "stand-in for tests" {class: [test; key]}
+  b: "data" {class: [data; key]}
+}

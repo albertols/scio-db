@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Picked up automatically by the tests. Without it logback logs everything at DEBUG and Beam buries the output of the pipeline. -->
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level %-36logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- the State & Timer and HTTP steps of the pipeline: set to "debug" for more detail, "warn" for a quiet build -->
+    <logger name="com.db.myproject" level="info"/>
+    <logger name="mediation" level="info"/>
+
+    <root level="warn">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>
